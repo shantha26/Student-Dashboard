@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management Dashboard</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+  <h1>Student Management Dashboard</h1>
+  <button class="dark-toggle" onclick="toggleDark()">🌙</button>
+</header>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat-card">
+    <h4>Total Students</h4>
+    <span id="total">0</span>
+  </div>
+
+  <div class="stat-card">
+    <h4>Average Marks</h4>
+    <span id="avg">0</span>
+  </div>
+
+  <div class="stat-card">
+    <h4>Pass Percentage</h4>
+    <span id="pass">0%</span>
+  </div>
+</section>
+
+
+
+<!-- FORM -->
+<section class="panel">
+  <h3>Add / Update Student</h3>
+
+  <div class="form">
+    <input id="name" placeholder="Student Name" />
+    <input id="reg" placeholder="Register Number" />
+    <input id="dept" placeholder="Department" />
+    <input id="year" placeholder="Year" />
+    <input id="marks" type="number" placeholder="Marks" />
+    <button onclick="saveStudent()">Save Student</button>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<section class="panel">
+  <h3>Search & Filters</h3>
+
+  <div class="filters">
+    <input
+      id="search"
+      placeholder="Search by name or register number"
+      onkeyup="render()"
+    />
+
+    <select id="filterDept" onchange="render()">
+      <option value="">All Departments</option>
+    </select>
+
+    <select id="filterYear" onchange="render()">
+      <option value="">All Years</option>
+    </select>
+
+    <button class="secondary" onclick="exportCSV()">Export CSV</button>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section class="panel">
+  <h3>Student Records</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Reg No</th>
+          <th>Department</th>
+          <th>Year</th>
+          <th>Marks</th>
+          <th>Grade</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SCRIPT -->
+<script src="script.js"></script>
+</body>
+</html>
